@@ -10,6 +10,7 @@
     <nav>
         <a href="/">Home</a>
         <a href="/add-task">Add Task</a>
+        <a href='/remove-task'>Remove Task</a>
         <a href="/logout">Logout</a>
     </nav>
     <h2>Welcome to your To-DO List</h2>
@@ -19,18 +20,27 @@
     <p>{{message}}</p>
 
     <table>
-        <tr>
-            <th>Task</th>
-            <th>Status</th>
-            <th>Priority</th>
-        </tr>
-        {% for task in tasks %}
-        <tr>
-            <td>{{ task.taskname }}</td>
-            <td>{{ task.status }}</td>
-            <td>{{ task.priority }}</td>
-        </tr>
-        {% endfor %}
+    <tr>
+        <th>Task</th>
+        <th>Status</th>
+        <th>Priority</th>
+        <th>Delete the task</th>
+    </tr>
+
+    {% for task in tasks %}
+    <tr>
+        <td>{{ task.taskname }}</td>
+        <td>{{ task.status }}</td>
+        <td>{{ task.priority }}</td>
+        <td>
+            <form action="/remove-task" method="POST" style="display:inline;">
+                <input type="hidden" name="taskname" value="{{ task.taskname }}">
+                <input type="submit" value="Delete">
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
     
 </body>
 </html>

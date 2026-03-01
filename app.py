@@ -1,10 +1,10 @@
-from flask import Flask, render_template, request ,url_for,session
+from flask import Flask, render_template, request ,url_for,session,redirect
 from pymongo import MongoClient
 
-client=MongoClient("mongodb://localhost:27017/")
+client=MongoClient('mongodb+srv://revanth200319:revanth200319@cluster0.zrtypbn.mongodb.net/')
 
 db=client["TODOList"]
-
+collectionform=db['sample']
 
 app=Flask(__name__)
 
@@ -14,6 +14,7 @@ app.secret_key="revanth"
 def home():
     return render_template("home.html")
 
+
 @app.route('/login')
 def login():
     return render_template("login.html")
@@ -21,6 +22,7 @@ def login():
 @app.route('/register')
 def register():
     return render_template("register.html")
+
 @app.route('/about')
 def about():
     return render_template("about.html")
@@ -28,13 +30,11 @@ def about():
 @app.route('/registerverify',methods=["post"])
 def registration():
     collectionform=db['formdata']
-    
     name=request.form['name']
     username=request.form['username']
     email=request.form['email']
     password=request.form['password']
     phonenumber=request.form['phonenumber']
-    
     collectionform.insert_one({
         'name':name,
         'username':username,
@@ -56,7 +56,7 @@ def loginverify():
     })
     if user:
         session['username']=user['username']
-        return render_template("index.html",username=session['username'])
+        return redirect(url_for('dashboard'))
     else:
         return render_template("login.html",message="Invalid Credentials! Please try again.")
 
@@ -67,22 +67,55 @@ def add_task():
 
 @app.route('/logout')
 def logout():
+    session.clear()
     return render_template("home.html",message="You have been logged out successfully.")
+
+@app.route('/dashboard')
+def dashboard():
+    if 'username' not in session:
+        return render_template("login.html", message="Please login first.")
+    collectiontasks = db['tasks']
+    tasks = collectiontasks.find({
+        'username': session['username']
+    })
+    return render_template("index.html",username=session['username'],tasks=tasks)
+
+@app.route('/remove-task', methods=["POST"])
+def remove_task():
+
+    if 'username' not in session:
+        return render_template("login.html", message="Please login first.")
+
+    taskname = request.form.get("taskname")
+
+    collectiontasks = db['tasks']
+
+    collectiontasks.delete_one({
+        'taskname': taskname,
+        'username': session['username']
+    })
+    return redirect(url_for('dashboard'))
+
+
+
 
 @app.route('/addtask',methods=["POST"])
 def addtask():
+    if 'username' not in session:
+        return render_template("login.html",message="Please login to add tasks.")
     collectiontasks=db['tasks']
     taskname=request.form.get('taskname')
     status=request.form.get('status')
     priority=request.form.get('priority')
     collectiontasks.insert_one({
+        'username':session['username'],
         'taskname':taskname,
         'status':status,
         'priority':priority
     })
     
-    tasks=collectiontasks.find()
-    return render_template("index.html",tasks=tasks,message="Task Added Successfully")
+    tasks=collectiontasks.find({'username':session['username']})
+    return redirect(url_for('dashboard'))
     
 if __name__ == "__main__":
     app.run(debug=True)
