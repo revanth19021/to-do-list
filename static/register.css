@@ -1,0 +1,219 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #080808;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #f39c12;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: white;
+    margin: 4px 0;
+}
+
+/* ================= HERO + REGISTER CARD ================= */
+.register-hero {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 90vh;
+    background: url('https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=1950&q=80') no-repeat center center/cover;
+    position: relative;
+}
+
+/* REGISTER CARD */
+.register-card {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 40px 30px;
+    border-radius: 25px;
+    width: 100%;
+    max-width: 450px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    animation: fadeUp 1s ease forwards;
+}
+
+.register-card h2 {
+    margin-bottom: 15px;
+    color: #4e54c8;
+}
+
+.register-card p {
+    margin-bottom: 25px;
+    font-size: 16px;
+    color: #555;
+}
+
+/* FORM */
+.register-card form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.register-card input[type="text"],
+.register-card input[type="password"],
+.register-card input[type="email"],
+.register-card input[type="tel"] {
+    padding: 12px 15px;
+    border-radius: 10px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.register-card input[type="text"]:focus,
+.register-card input[type="password"]:focus,
+.register-card input[type="email"]:focus,
+.register-card input[type="tel"]:focus {
+    outline: none;
+    border-color: #4e54c8;
+    box-shadow: 0 0 15px rgba(78,84,200,0.5);
+}
+
+.btn {
+    padding: 12px 0;
+    border-radius: 10px;
+    font-weight: bold;
+    border: none;
+    cursor: pointer;
+    background: linear-gradient(135deg, #f39c12, #f1c40f);
+    color: white;
+    font-size: 16px;
+    transition: 0.3s ease;
+}
+
+.btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #e67e22, #f1c40f);
+}
+
+/* ================= ANIMATION ================= */
+.animate-text {
+    opacity: 0;
+    transform: translateY(30px);
+    animation: fadeUp 1s ease forwards;
+}
+
+@keyframes fadeUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 1024px) {
+    .register-hero {
+        background-position: center center;
+    }
+}
+
+@media (max-width: 768px) {
+    .menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        text-align: center;
+        display: none;
+        padding: 20px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    #menu-toggle:checked ~ .menu {
+        display: flex;
+    }
+
+    .register-card {
+        padding: 30px 20px;
+        margin: 0 15px;
+    }
+
+    .register-hero {
+        min-height: 80vh;
+        background-position: top center;
+    }
+}
+
+@media (max-width: 480px) {
+    .register-card {
+        padding: 25px 15px;
+    }
+
+    .register-card h2 {
+        font-size: 22px;
+    }
+
+    .register-card p {
+        font-size: 14px;
+    }
+
+    .register-hero {
+        background-position: top center;
+    }
+}

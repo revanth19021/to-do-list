@@ -3,44 +3,138 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>To-DO List User page</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <title>To-DO List | User Page</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='index.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 15px;
+}
+
+footer .social-icons {
+    margin-top: 10px;
+}
+
+footer .social-icons a {
+    color: white;
+    font-size: 24px;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+footer .social-icons a:hover {
+    color: #f39c12; /* Hover color for all icons */
+}
+
+footer .social-icons a[href*="instagram"]:hover {
+    color: #E1306C;
+}
+
+footer .social-icons a[href*="linkedin"]:hover {
+    color: #0077B5;
+}
+
+footer .social-icons a[href*="mailto"]:hover {
+    color: #f39c12;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    footer .social-icons a {
+        display: inline-block;
+        margin: 5px 8px;
+        font-size: 20px;
+    }
+}
+</style>
 </head>
 <body>
+
+    <!-- NAVBAR -->
     <nav>
-        <a href="/">Home</a>
-        <a href="/add-task">Add Task</a>
-        <a href='/remove-task'>Remove Task</a>
-        <a href="/logout">Logout</a>
+        <div class="logo">To-Do List</div>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="menu">
+            <a href="/">Home</a>
+            <a href="/add-task">Add Task</a>
+            <a href="/remove-task">Remove Task</a>
+            <a href="/logout">Logout</a>
+        </div>
     </nav>
-    <h2>Welcome to your To-DO List</h2>
-    <h2> Hello User</h2>
 
-    <h3> Hello {{username}}</h3>
-    <p>{{message}}</p>
+    <!-- HERO + USER TABLE -->
+    <section class="user-hero">
+        <h2>Welcome to Your To-Do List</h2>
+        <h3>Hello {{ username }}</h3>
+        <p>{{ message }}</p>
 
-    <table>
-    <tr>
-        <th>Task</th>
-        <th>Status</th>
-        <th>Priority</th>
-        <th>Delete the task</th>
-    </tr>
+        <div class="table-container">
+            <table>
+                <tr>
+                    <th>Task</th>
+                    <th>Status</th>
+                    <th>Priority</th>
+                    <th>Delete Task</th>
+                </tr>
+                {% for task in tasks %}
+                <tr>
+                    <td>{{ task.taskname }}</td>
+                    <td>{{ task.status }}</td>
+                    <td>{{ task.priority }}</td>
+                    <td>
+                        <form action="/remove-task" method="POST" style="display:inline;">
+                            <input type="hidden" name="taskname" value="{{ task.taskname }}">
+                            <input type="submit" value="Delete">
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+            </table>
+        </div>
+    </section>
 
-    {% for task in tasks %}
-    <tr>
-        <td>{{ task.taskname }}</td>
-        <td>{{ task.status }}</td>
-        <td>{{ task.priority }}</td>
-        <td>
-            <form action="/remove-task" method="POST" style="display:inline;">
-                <input type="hidden" name="taskname" value="{{ task.taskname }}">
-                <input type="submit" value="Delete">
-            </form>
-        </td>
-    </tr>
-    {% endfor %}
-</table>
-    
+    <!-- DESCRIPTION / CONTEXT SECTION -->
+    <section class="description-hero">
+        <div class="description-card">
+            <h2>About Your To-Do List</h2>
+            <p>
+                The To-Do List app helps you stay organized and productive by allowing you to add, view, and manage your tasks efficiently.
+                Prioritize your tasks, track their status, and remove completed tasks—all from a clean, intuitive interface.
+            </p>
+            <p>
+                With this app, you can separate your work, personal, and academic tasks, ensuring nothing is missed.
+                Manage your day better and stay on top of your goals with ease.
+            </p>
+        </div>
+    </section>
+
+   <footer>
+    <p>© 2026 Revanth | Smart To-Do List App</p>
+    <p>Designed & Developed with ❤️ by Revanth</p>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/yourusername" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:youremail@example.com">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</footer>
 </body>
 </html>

@@ -4,24 +4,116 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Add Task</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='addtask.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 15px;
+}
+
+footer .social-icons {
+    margin-top: 10px;
+}
+
+footer .social-icons a {
+    color: white;
+    font-size: 24px;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+footer .social-icons a:hover {
+    color: #f39c12; /* Hover color for all icons */
+}
+
+footer .social-icons a[href*="instagram"]:hover {
+    color: #E1306C;
+}
+
+footer .social-icons a[href*="linkedin"]:hover {
+    color: #0077B5;
+}
+
+footer .social-icons a[href*="mailto"]:hover {
+    color: #f39c12;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    footer .social-icons a {
+        display: inline-block;
+        margin: 5px 8px;
+        font-size: 20px;
+    }
+}
+</style>
 </head>
 <body>
-    <h2>Add a New Task</h2>
-    <form action="/addtask" method="POST">
-        <label for="task">Task:</label>
-        <input type="text" id="task" name="taskname" required>
-        <br><br>
-        <select name="status">
-            <option value="pending">Pending</option>
-            <option value="completed">Completed</option>
-        </select>
-        <select name="priority">
-            <option value="low">Low</option>
-            <option value="medium">Medium</option>
-            <option value="high">High</option>
-        </select>
-        <input type="submit" value="Add Task">
-    </form>
+
+    <!-- NAVBAR -->
+    <nav>
+        <div class="logo">To-Do List</div>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="menu">
+            <a href="/">Home</a>
+            <a href="/add-task">Add Task</a>
+            <a href="/remove-task">Remove Task</a>
+            <a href="/logout">Logout</a>
+        </div>
+    </nav>
+
+    <!-- HERO / FORM -->
+    <section class="addtask-hero">
+        <div class="addtask-card">
+            <h2>Add a New Task</h2>
+            <form action="/addtask" method="POST">
+                <label for="task">Task:</label>
+                <input type="text" id="task" name="taskname" required>
+
+                <select name="status">
+                    <option value="pending">Pending</option>
+                    <option value="completed">Completed</option>
+                </select>
+
+                <select name="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+
+                <input type="submit" value="Add Task">
+            </form>
+        </div>
+    </section>
+
+    <footer>
+    <p>© 2026 Revanth | Smart To-Do List App</p>
+    <p>Designed & Developed with ❤️ by Revanth</p>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/yourusername" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:youremail@example.com">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</footer>
+
 </body>
 </html>

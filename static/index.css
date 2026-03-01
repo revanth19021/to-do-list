@@ -1,0 +1,252 @@
+/* ================= RESET ================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    color: #333;
+    background: #f4f6f9; /* simple clean background */
+}
+
+/* ================= NAVBAR ================= */
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #080808;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    font-weight: 500;
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #f39c12;
+}
+
+#menu-toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: white;
+    margin: 4px 0;
+}
+
+/* ================= HERO + USER TABLE ================= */
+.user-hero {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 80vh;
+    padding: 60px 20px 40px 20px;
+}
+
+h2, h3 {
+    color: #4e54c8;
+    margin-bottom: 10px;
+    animation: fadeUp 1s ease forwards;
+}
+
+p {
+    margin-bottom: 25px;
+    color: #555;
+    font-size: 16px;
+}
+
+/* ================= TABLE ================= */
+.table-container {
+    width: 90%;
+    max-width: 900px;
+    background: white; /* card-style */
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    overflow: hidden;
+    margin-bottom: 50px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+th, td {
+    padding: 15px;
+    text-align: center;
+    font-weight: 500;
+}
+
+th {
+    background: #4e54c8;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background: rgba(78, 84, 200, 0.05);
+}
+
+tr:hover {
+    background: rgba(78, 84, 200, 0.1);
+}
+
+input[type="submit"] {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 8px;
+    background: linear-gradient(135deg, #f39c12, #f1c40f);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+input[type="submit"]:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #e67e22, #f1c40f);
+}
+
+/* ================= ANIMATION ================= */
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ================= FOOTER ================= */
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        text-align: center;
+        display: none;
+        padding: 20px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    #menu-toggle:checked ~ .menu {
+        display: flex;
+    }
+
+    .table-container {
+        width: 95%;
+    }
+
+    th, td {
+        padding: 12px 8px;
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    h2, h3 {
+        font-size: 18px;
+    }
+
+    p {
+        font-size: 14px;
+    }
+
+    input[type="submit"] {
+        padding: 6px 12px;
+        font-size: 14px;
+    }
+}
+/* ================= DESCRIPTION / CONTEXT ================= */
+.description-hero {
+    display: flex;
+    justify-content: center;
+    padding: 50px 20px;
+    background: #f0f2f7; /* subtle background difference */
+}
+
+.description-card {
+    background: white;
+    max-width: 900px;
+    width: 100%;
+    padding: 30px 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+}
+
+.description-card h2 {
+    color: #4e54c8;
+    margin-bottom: 15px;
+    text-align: center;
+}
+
+.description-card p {
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 15px;
+    font-size: 16px;
+    text-align: justify;
+}
+
+/* ================= RESPONSIVE ================= */
+@media (max-width: 768px) {
+    .description-card {
+        padding: 25px 15px;
+    }
+    .description-card p {
+        font-size: 14px;
+    }
+}
+
+@media (max-width: 480px) {
+    .description-card h2 {
+        font-size: 20px;
+    }
+    .description-card p {
+        font-size: 13px;
+    }
+}

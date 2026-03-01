@@ -2,13 +2,145 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>About | Revanth To-Do App</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Page</title>
+
+    <!-- External CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='about.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 15px;
+}
+
+footer .social-icons {
+    margin-top: 10px;
+}
+
+footer .social-icons a {
+    color: white;
+    font-size: 24px;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+footer .social-icons a:hover {
+    color: #f39c12; /* Hover color for all icons */
+}
+
+footer .social-icons a[href*="instagram"]:hover {
+    color: #E1306C;
+}
+
+footer .social-icons a[href*="linkedin"]:hover {
+    color: #0077B5;
+}
+
+footer .social-icons a[href*="mailto"]:hover {
+    color: #f39c12;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    footer .social-icons a {
+        display: inline-block;
+        margin: 5px 8px;
+        font-size: 20px;
+    }
+}
+</style>
 </head>
 <body>
-    <h2>About This To-Do List Application</h2>
-    <p>This application helps users manage their tasks efficiently by allowing them to add, view, and organize their to-do items.</p>
-    <p>Features include task prioritization, status tracking, and user authentication for personalized task management.</p>
-    <h2>we are a team of developers passionate about creating efficient and user-friendly applications.</h2>
+
+    <!-- SAME NAVBAR -->
+    <nav>
+        <div class="logo">To-Do List</div>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="menu">
+            <a href="/">Home</a>
+            <a href="/about">About</a>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="about-hero">
+        <h1 class="animate-text">About This To-Do List Application</h1>
+        <p class="animate-text delay">
+            This application helps users manage tasks efficiently by allowing them 
+            to add, view, organize, and prioritize their daily activities.
+        </p>
+    </section>
+
+    <!-- DEVELOPERS SECTION -->
+    <section class="developers">
+        <h2>Meet Our Developers</h2>
+
+        <div class="dev-card">
+            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Developer">
+            <div class="dev-content">
+                <h3>Revanth</h3>
+                <p>
+                    Passionate full-stack developer focused on building clean, modern,
+                    and user-friendly web applications with smooth UI experiences.
+                </p>
+            </div>
+        </div>
+
+        <div class="dev-card">
+            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Developer">
+            <div class="dev-content">
+                <h3>Team Developer</h3>
+                <p>
+                    Creative frontend specialist dedicated to crafting beautiful layouts,
+                    animations, and responsive web interfaces.
+                </p>
+            </div>
+        </div>
+
+        <div class="dev-card">
+            <img src="https://randomuser.me/api/portraits/men/76.jpg" alt="Developer">
+            <div class="dev-content">
+                <h3>Backend Engineer</h3>
+                <p>
+                    Backend expert ensuring secure authentication, database handling,
+                    and seamless user experience.
+                </p>
+            </div>
+        </div>
+
+    </section>
+
+    <!-- FOOTER -->
+<footer>
+    <p>© 2026 Revanth | Smart To-Do List App</p>
+    <p>Designed & Developed with ❤️ by Revanth</p>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/yourusername" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:youremail@example.com">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</footer>
+
 </body>
 </html>

@@ -2,22 +2,108 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>Login | Revanth To-Do App</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login Page</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+
+    <!-- Login CSS -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='login.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+footer {
+    background: #222;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+    font-size: 15px;
+}
+
+footer .social-icons {
+    margin-top: 10px;
+}
+
+footer .social-icons a {
+    color: white;
+    font-size: 24px;
+    margin: 0 12px;
+    transition: 0.3s;
+}
+
+footer .social-icons a:hover {
+    color: #f39c12; /* Hover color for all icons */
+}
+
+footer .social-icons a[href*="instagram"]:hover {
+    color: #E1306C;
+}
+
+footer .social-icons a[href*="linkedin"]:hover {
+    color: #0077B5;
+}
+
+footer .social-icons a[href*="mailto"]:hover {
+    color: #f39c12;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    footer .social-icons a {
+        display: inline-block;
+        margin: 5px 8px;
+        font-size: 20px;
+    }
+}
+</style>
 </head>
 <body>
+
+    <!-- NAVBAR -->
     <nav>
-        <a href="/">Home</a>
-        <a href="/register">Register</a>
-        <a href="/login">Login</a>
-        <a href="/about">About</a>
-        </nav>
-    <h2>Login page</h2>
-    <form action="/log" method="POST">
-      username: <input type="text" name="username"><br><br>
-      password: <input type="password" name="password"><br><br>  
-        <input type="submit" value="Login">
-    </form>
+        <div class="logo">To-Do List</div>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger">
+            <span></span>
+            <span></span>
+            <span></span>
+        </label>
+
+        <div class="menu">
+            <a href="/">Home</a>
+            <a href="/register">Register</a>
+            <a href="/login">Login</a>
+            <a href="/about">About</a>
+        </div>
+    </nav>
+
+    <!-- HERO + LOGIN CARD -->
+    <section class="login-hero">
+        <div class="login-card animate-text">
+            <h2>Welcome Back!</h2>
+            <p>Login to manage your tasks efficiently and stay organized.</p>
+            <form action="/log" method="POST">
+                <input type="text" name="username" placeholder="Username" required>
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="submit" value="Login" class="btn">
+            </form>
+        </div>
+    </section>
+<footer>
+    <p>© 2026 Revanth | Smart To-Do List App</p>
+    <p>Designed & Developed with ❤️ by Revanth</p>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/yourusername" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:youremail@example.com">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</footer>
+
 </body>
 </html>

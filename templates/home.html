@@ -2,25 +2,302 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
+    <title>Revanth | Smart To-Do App</title>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Main Page</title>
 
-    <link rel="stylesheet" href="{{ url_for('static', filename='main.css') }}">
+    <style>
+        /* GLOBAL RESET */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: #fff;
+            color: #333;
+            scroll-behavior: smooth;
+        }
+
+        a { text-decoration: none; }
+        img { max-width: 100%; }
+
+        /* NAV */
+        nav {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            padding: 20px 0;
+            background: #080808;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        nav a {
+            color: white;
+            font-weight: 600;
+            padding: 8px 12px;
+            transition: 0.3s;
+        }
+        nav a:hover {
+            color: #f39c12;
+        }
+
+        /* HERO */
+        .hero {
+            background: linear-gradient(135deg, #4e54c8, #8f94fb);
+            color: white;
+            text-align: center;
+            padding: 120px 20px;
+        }
+        .hero h1 {
+            font-size: 48px;
+            margin-bottom: 15px;
+            animation: fadeInDown 1s ease-out;
+        }
+        .hero p {
+            font-size: 20px;
+            width: 75%;
+            margin: auto;
+            margin-bottom: 25px;
+            animation: fadeIn 1.2s ease-in;
+        }
+        .hero .btn {
+            background: #f39c12;
+            color: white;
+            font-weight: 700;
+            padding: 12px 25px;
+            border-radius: 6px;
+            transition: 0.3s ease;
+        }
+        .hero .btn:hover {
+            background: #e67e22;
+            transform: scale(1.05);
+        }
+
+        /* FEATURES */
+        .section {
+            padding: 70px 0;
+        }
+        .title {
+            text-align: center;
+            font-size: 32px;
+            margin-bottom: 40px;
+            color: #2c3e50;
+        }
+
+        .grid {
+            display: grid;
+            grid-gap: 30px;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            width: 90%;
+            margin: auto;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 8px 20px rgba(0,0,0,0.12);
+            transition: 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0px 12px 26px rgba(0,0,0,0.18);
+        }
+        .card h3 {
+            color: #4e54c8;
+            margin-bottom: 12px;
+        }
+
+        /* FOOTER */
+        footer {
+            background: #222;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
+
+        /* ANIMATIONS */
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from {opacity: 0;}
+            to {opacity: 1;}
+        }
+        /* ================= NAVBAR ================= */
+
+nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background: #080808;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+.logo {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+.menu {
+    display: flex;
+    gap: 30px;
+}
+
+.menu a {
+    color: white;
+    font-weight: 500;
+    transition: 0.3s;
+}
+
+.menu a:hover {
+    color: #f39c12;
+}
+
+/* Hide checkbox */
+#menu-toggle {
+    display: none;
+}
+
+/* Hamburger icon */
+.hamburger {
+    display: none;
+    flex-direction: column;
+    cursor: pointer;
+}
+
+.hamburger span {
+    height: 3px;
+    width: 25px;
+    background: white;
+    margin: 4px 0;
+    transition: 0.4s;
+}
+
+/* ================= MOBILE ================= */
+
+@media (max-width: 768px) {
+
+    .menu {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #111;
+        flex-direction: column;
+        text-align: center;
+        display: none;
+        padding: 20px 0;
+        animation: slideDown 0.4s ease;
+    }
+
+    .menu a {
+        padding: 10px 0;
+    }
+
+    .hamburger {
+        display: flex;
+    }
+
+    /* Show menu when checked */
+    #menu-toggle:checked ~ .menu {
+        display: flex;
+    }
+}
+
+/* Animation */
+@keyframes slideDown {
+    from {opacity: 0; transform: translateY(-10px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+    </style>
+
 </head>
 <body>
-    <nav>
+
+   <nav>
+    <div class="logo">To-Do List</div>
+
+    <!-- Hidden checkbox -->
+    <input type="checkbox" id="menu-toggle">
+
+    <!-- Hamburger Icon -->
+    <label for="menu-toggle" class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+    </label>
+
+    <!-- Menu Links -->
+    <div class="menu">
         <a href="/">Home</a>
+        <a href="/features">Features</a>
+        <a href="/about">About</a>
         <a href="/register">Register</a>
         <a href="/login">Login</a>
-        <a href="/about">About</a>
-    </nav>
-    <h2> what is to do list</h2>
-    <p> A to-do list is a simple organizational tool that helps individuals keep track of tasks and activities they need to complete. It typically consists of a list of items, each representing a specific task or responsibility. Users can add, remove, and prioritize tasks on their to-do list, making it easier to manage their time and stay organized. To-do lists can be created on paper, in digital applications, or through various productivity tools, and they are commonly used for personal, professional, and academic purposes.</p>
-    <ol>
-        <li>Personal To-Do List: This type of to-do list is used for managing personal tasks and responsibilities. It can include items such as grocery shopping, household chores, appointments, and personal goals.</li>
-        <li>Work To-Do List: A work to-do list is designed to help individuals manage their professional tasks and projects. It may include tasks related to meetings, deadlines, emails, and specific work assignments.</li>
-        <li>Academic To-Do List: Students often use academic to-do lists to keep track of assignments, exams, study sessions, and other school-related tasks. This helps them stay organized and meet their academic goals.</li>
-    </ol>
-    
+    </div>
+</nav>
+
+    <section class="hero" id="hero">
+        <h1>Revanth's Smart To-Do List</h1>
+        <p>Create, organize, and manage your tasks with ease — productivity made beautiful.</p>
+        <a href="/register" class="btn">Get Started</a>
+    </section>
+
+    <section class="section" id="features">
+        <h2 class="title">Why This App?</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Effortless Task Management</h3>
+                <p>Add, remove, and prioritize your tasks in seconds with a clean and intuitive interface.</p>
+            </div>
+            <div class="card">
+                <h3>Stay Organized</h3>
+                <p>Group personal, work, and study to-dos to stay balanced across life, work, and goals.</p>
+            </div>
+            <div class="card">
+                <h3>Boost Productivity</h3>
+                <p>Stay focused, set deadlines, and never miss out on important responsibilities again.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section" id="about">
+        <h2 class="title">What You’ll Learn</h2>
+        <div class="grid">
+            <div class="card">
+                <h3>Personal Planning</h3>
+                <p>Keep track of daily goals like shopping, fitness targets, and home tasks efficiently.</p>
+            </div>
+            <div class="card">
+                <h3>Professional Success</h3>
+                <p>Manage projects, meetings, deadlines, and tasks with clarity and confidence.</p>
+            </div>
+            <div class="card">
+                <h3>Academic Excellence</h3>
+                <p>Plan study sessions, assignments, and exam prep with ease and structure.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+    <p>© 2026 Revanth | Smart To-Do List App</p>
+    <p>Designed & Developed with ❤️ by Revanth</p>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/yourusername" target="_blank">
+            <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://www.linkedin.com/in/yourusername" target="_blank">
+            <i class="fab fa-linkedin"></i>
+        </a>
+        <a href="mailto:youremail@example.com">
+            <i class="fas fa-envelope"></i>
+        </a>
+    </div>
+</footer>
+
 </body>
 </html>
